@@ -587,7 +587,7 @@ h1 {
 
 .home-page .work-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   border: 0;
 }
@@ -601,6 +601,31 @@ h1 {
   border: 1px solid var(--stone);
   border-radius: 4px;
   background: var(--surface);
+}
+
+.home-page .project .shed-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #292e28;
+  font: 700 23px/1 "Trebuchet MS", "Segoe UI", sans-serif;
+  letter-spacing: -.06em;
+}
+
+.shed-brand-mark {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 6px;
+  background: #284b3d;
+  color: #f4f6ee;
+  font: 400 20px/1 Georgia, serif;
+  letter-spacing: 0;
+}
+
+.shed-brand-dot {
+  color: #62846b;
 }
 
 .home-page .project-details {
@@ -662,6 +687,10 @@ h1 {
 }
 
 @media (max-width: 900px) {
+  .home-page .work-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .home-page .conservation .container {
     grid-template-columns: 1fr;
     gap: 1rem;
