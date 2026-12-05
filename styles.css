@@ -823,3 +823,106 @@ h1 {
     transform: none;
   }
 }
+
+/* ---- Warmth pass: texture, depth, and a hero accent ---- */
+
+.home-page .hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-page .hero::before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -40% auto;
+  width: min(720px, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(107, 143, 122, .28), rgba(107, 143, 122, 0));
+  pointer-events: none;
+  z-index: -1;
+}
+
+.home-page .hero > * {
+  position: relative;
+}
+
+.home-page .hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.home-page .hero .eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--sage);
+}
+
+/* Subtle paper grain across the page */
+body.home-page {
+  background-image:
+    radial-gradient(rgba(41, 75, 58, .05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Alternate section surfaces for rhythm */
+.home-page .section:not(.conservation):nth-of-type(odd) {
+  background: var(--surface);
+}
+
+.home-page .section:not(.conservation) {
+  border-radius: 0;
+}
+
+.home-page .about-copy p:first-child {
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--forest);
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+.home-page .contact {
+  background: linear-gradient(180deg, var(--cream), var(--stone));
+}
+
+.home-page .site-footer {
+  margin-top: 0;
+  padding-block: 2.25rem;
+  border-top: 0;
+  background: var(--forest);
+  color: var(--stone);
+}
+
+.home-page .site-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.home-page .site-footer .wordmark {
+  color: var(--cream);
+  font-size: 1.15rem;
+}
+
+.home-page .site-footer p {
+  margin: 0;
+  color: var(--stone);
+  font-size: .9rem;
+  text-align: right;
+}
+
+@media (max-width: 680px) {
+  .home-page .site-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .home-page .site-footer p {
+    text-align: left;
+  }
+}
