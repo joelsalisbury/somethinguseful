@@ -739,3 +739,87 @@ h1 {
     min-height: 0;
   }
 }
+
+/* ---- Design pass: contrast, CTA, motion, polish ---- */
+
+/* Sage on forest was 2.7:1; stone is 7:1 */
+.home-page .conservation .eyebrow {
+  color: var(--stone);
+}
+
+/* Header: contact becomes a visible pill CTA */
+.site-nav .nav-cta {
+  padding: .45rem .95rem;
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  color: var(--cream);
+  background: var(--forest);
+  transition: background-color .15s ease;
+}
+
+.site-nav .nav-cta:hover {
+  background: #1d392b;
+  text-decoration: none;
+}
+
+/* Capability numbering matches the mono system used elsewhere */
+.capability-number {
+  display: block;
+  margin-bottom: .6rem;
+  color: var(--sage);
+  font: 500 .75rem "IBM Plex Mono", monospace;
+  letter-spacing: .08em;
+}
+
+.capability {
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.capability:hover {
+  border-top-color: var(--forest);
+  transform: translateY(-2px);
+}
+
+/* Project cards: clearer hover affordance */
+.home-page .project {
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.home-page .project:hover {
+  border-color: var(--sage);
+  box-shadow: 0 10px 28px -18px rgba(41, 75, 58, .45);
+  transform: translateY(-2px);
+}
+
+.home-page .project-link::after {
+  content: " \2192";
+  display: inline-block;
+  transition: transform .2s ease;
+}
+
+.home-page .project:hover .project-link::after {
+  transform: translateX(4px);
+}
+
+/* Hero entrance: subtle, skipped for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .home-page .hero > * {
+    animation: rise .7s cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  .home-page .hero > :nth-child(2) { animation-delay: .08s; }
+  .home-page .hero > :nth-child(3) { animation-delay: .16s; }
+  .home-page .hero > :nth-child(4) { animation-delay: .24s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability:hover,
+  .home-page .project:hover {
+    transform: none;
+  }
+}
